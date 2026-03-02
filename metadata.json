@@ -1,0 +1,5 @@
+{
+  "name": "Witch Flight",
+  "description": "A 2D vertical scrolling arcade game where you control a witch flying on a broomstick.",
+  "requestFramePermissions": []
+}
