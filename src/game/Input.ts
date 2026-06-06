@@ -1,9 +1,19 @@
 export class Input {
   keys: { [key: string]: boolean } = {};
+  touchX: number | null = null;
+  touchY: number | null = null;
+  manualShoot: boolean = false;
+  manualUltimate: boolean = false;
+  manualPause: boolean = false;
 
   constructor() {
     window.addEventListener('keydown', this.onKeyDown);
     window.addEventListener('keyup', this.onKeyUp);
+    
+    // Touch events for movement
+    window.addEventListener('touchstart', this.onTouchStart, { passive: false });
+    window.addEventListener('touchmove', this.onTouchMove, { passive: false });
+    window.addEventListener('touchend', this.onTouchEnd);
   }
 
   onKeyDown = (e: KeyboardEvent) => {
@@ -12,6 +22,30 @@ export class Input {
 
   onKeyUp = (e: KeyboardEvent) => {
     this.keys[e.code] = false;
+  };
+
+  onTouchStart = (e: TouchEvent) => {
+    // Ignore touches on buttons or other interactive elements
+    const target = e.target as HTMLElement;
+    if (target.closest('button')) return;
+    
+    const touch = e.touches[0];
+    this.touchX = touch.clientX;
+    this.touchY = touch.clientY;
+  };
+
+  onTouchMove = (e: TouchEvent) => {
+    const target = e.target as HTMLElement;
+    if (target.closest('button')) return;
+
+    const touch = e.touches[0];
+    this.touchX = touch.clientX;
+    this.touchY = touch.clientY;
+  };
+
+  onTouchEnd = () => {
+    this.touchX = null;
+    this.touchY = null;
   };
 
   isUp() {
@@ -31,11 +65,15 @@ export class Input {
   }
 
   isShoot() {
-    return this.keys['Space'];
+    const s = this.keys['Space'] || this.manualShoot;
+    this.manualShoot = false; // Reset after reading
+    return s;
   }
 
   isPause() {
-    return this.keys['Escape'];
+    const p = this.keys['Escape'] || this.manualPause;
+    this.manualPause = false;
+    return p;
   }
 
   isResume() {
@@ -43,11 +81,20 @@ export class Input {
   }
 
   isUltimate() {
-    return this.keys['KeyE'];
+    const u = this.keys['KeyE'] || this.manualUltimate;
+    this.manualUltimate = false;
+    return u;
   }
+
+  triggerShoot() { this.manualShoot = true; }
+  triggerUltimate() { this.manualUltimate = true; }
+  triggerPause() { this.manualPause = true; }
 
   destroy() {
     window.removeEventListener('keydown', this.onKeyDown);
     window.removeEventListener('keyup', this.onKeyUp);
+    window.removeEventListener('touchstart', this.onTouchStart);
+    window.removeEventListener('touchmove', this.onTouchMove);
+    window.removeEventListener('touchend', this.onTouchEnd);
   }
 }

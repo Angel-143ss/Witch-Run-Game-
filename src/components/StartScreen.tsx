@@ -19,21 +19,32 @@ export const StartScreen: React.FC<StartScreenProps> = ({ onStart }) => {
 
         <div className="bg-black/50 border border-purple-900/50 p-6 rounded-2xl mb-12 backdrop-blur-sm">
           <h2 className="text-purple-300 font-bold mb-4 uppercase tracking-widest text-sm border-b border-purple-900/50 pb-2">How to play</h2>
-          <ul className="space-y-3 text-gray-300 text-sm">
-            <li className="flex items-center gap-3">
-              <span className="bg-gray-800 px-2 py-1 rounded border border-gray-700 font-mono">W / ↑</span> Accelerate
-            </li>
-            <li className="flex items-center gap-3">
-              <span className="bg-gray-800 px-2 py-1 rounded border border-gray-700 font-mono">S / ↓</span> Brake
-            </li>
-            <li className="flex items-center gap-3">
-              <span className="bg-gray-800 px-2 py-1 rounded border border-gray-700 font-mono">A D / ← →</span> Steer
-            </li>
-            <li className="flex items-center gap-3">
-              <span className="bg-gray-800 px-2 py-1 rounded border border-gray-700 font-mono">SPACE</span> Shoot Magic
-            </li>
-            <li className="mt-4 text-blue-300">🔵 Collect Orbs to restore Energy</li>
-            <li className="text-green-400">🍲 Collect Cauldrons to restore Magic</li>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <ul className="space-y-3 text-gray-300 text-sm">
+              <li className="text-purple-400 font-bold uppercase text-[10px] mb-1">Desktop</li>
+              <li className="flex items-center gap-3">
+                <span className="bg-gray-800 px-2 py-1 rounded border border-gray-700 font-mono">WASD / ARROWS</span> Move
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="bg-gray-800 px-2 py-1 rounded border border-gray-700 font-mono">SPACE</span> Shoot
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="bg-gray-800 px-2 py-1 rounded border border-gray-700 font-mono">E</span> Ultimate
+              </li>
+            </ul>
+            <ul className="space-y-3 text-gray-300 text-sm">
+              <li className="text-purple-400 font-bold uppercase text-[10px] mb-1">Mobile</li>
+              <li className="flex items-center gap-3">
+                <span className="bg-gray-800 px-2 py-1 rounded border border-gray-700 font-mono">TOUCH</span> Drag to Move
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="bg-gray-800 px-2 py-1 rounded border border-gray-700 font-mono">BUTTONS</span> Shoot & Ult
+              </li>
+            </ul>
+          </div>
+          <ul className="mt-6 space-y-2 text-xs text-gray-400">
+            <li className="text-blue-300">🔵 Collect Orbs to restore Lives</li>
+            <li className="text-green-400">🍲 Collect Cauldrons for Ammo & Ultimate</li>
             <li className="text-red-400">🦇 Avoid or Shoot Enemies. Logs are immune!</li>
           </ul>
         </div>

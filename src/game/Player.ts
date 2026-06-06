@@ -33,6 +33,30 @@ export class Player {
       this.y += CONSTANTS.PLAYER_VERTICAL_SPEED * dt;
     }
 
+    // Touch movement (follow touch)
+    if (input.touchX !== null && input.touchY !== null) {
+      // Simple follow logic: move towards touch point
+      // We need to map touch coordinates to canvas coordinates
+      // For now, let's assume a simple mapping or just use the direction
+      const canvas = document.querySelector('canvas');
+      if (canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = CONSTANTS.CANVAS_WIDTH / rect.width;
+        const scaleY = CONSTANTS.CANVAS_HEIGHT / rect.height;
+        const targetX = (input.touchX - rect.left) * scaleX;
+        const targetY = (input.touchY - rect.top) * scaleY;
+
+        const dx = targetX - this.x;
+        const dy = targetY - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist > 5) {
+          this.x += (dx / dist) * CONSTANTS.PLAYER_LATERAL_SPEED * dt;
+          this.y += (dy / dist) * CONSTANTS.PLAYER_VERTICAL_SPEED * dt;
+        }
+      }
+    }
+
     // Clamp Y
     if (this.y < 250) this.y = 250;
     if (this.y > CONSTANTS.CANVAS_HEIGHT - 100) this.y = CONSTANTS.CANVAS_HEIGHT - 100;
