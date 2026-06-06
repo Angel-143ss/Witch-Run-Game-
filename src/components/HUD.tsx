@@ -51,13 +51,13 @@ export const HUD: React.FC<HUDProps> = ({ state, onShoot, onUltimate, onPause, o
         </div>
 
         {/* Start Label (Bottom) */}
-        <div className="absolute -bottom-6 text-[10px] font-bold text-white/40 uppercase tracking-tighter">Start</div>
+        <div className="absolute -bottom-6 text-[10px] font-bold text-white/40 uppercase tracking-tighter">Inicio</div>
       </div>
 
       {/* Top Controls */}
       <div className="flex justify-between items-start text-white font-mono drop-shadow-md">
         <div className="flex flex-col gap-2 w-1/3">
-          <div className="text-sm font-bold text-blue-300 uppercase tracking-widest">Lives</div>
+          <div className="text-sm font-bold text-blue-300 uppercase tracking-widest">Vidas</div>
           <div className="flex gap-1 flex-wrap max-w-[200px]">
             {Array.from({ length: CONSTANTS.LIVES_MAX }).map((_, i) => (
               <div 
@@ -71,7 +71,7 @@ export const HUD: React.FC<HUDProps> = ({ state, onShoot, onUltimate, onPause, o
             ))}
           </div>
           
-          <div className="text-sm font-bold text-green-300 uppercase tracking-widest mt-2">Magic Power</div>
+          <div className="text-sm font-bold text-green-300 uppercase tracking-widest mt-2">Poder Mágico</div>
           <div className="flex gap-1">
             {Array.from({ length: CONSTANTS.AMMO_MAX }).map((_, i) => (
               <div 
@@ -82,9 +82,9 @@ export const HUD: React.FC<HUDProps> = ({ state, onShoot, onUltimate, onPause, o
           </div>
 
           <div className="text-sm font-bold text-purple-300 uppercase tracking-widest mt-2 flex justify-between">
-            <span>Ultimate</span>
+            <span>Ulti</span>
             {state.ultimateMeter >= CONSTANTS.ULTIMATE_MAX && (
-              <span className="animate-pulse text-purple-400 text-[10px]">Ready</span>
+              <span className="animate-pulse text-purple-400 text-[10px]">¡Listo!</span>
             )}
           </div>
           <div className="h-3 w-full bg-gray-900 rounded-full overflow-hidden border border-gray-700 relative">
@@ -100,7 +100,7 @@ export const HUD: React.FC<HUDProps> = ({ state, onShoot, onUltimate, onPause, o
 
         <div className="flex flex-col items-center">
           <div className="text-3xl font-black text-yellow-400">{state.score.toLocaleString()}</div>
-          <div className="text-xs uppercase tracking-widest opacity-80">Score</div>
+          <div className="text-xs uppercase tracking-widest opacity-80">Puntos</div>
         </div>
 
         <div className="flex flex-col items-end w-1/3 gap-4">
@@ -108,21 +108,21 @@ export const HUD: React.FC<HUDProps> = ({ state, onShoot, onUltimate, onPause, o
             <button 
               onClick={onPause}
               className="p-2 bg-gray-900/50 border border-white/10 rounded-lg hover:bg-gray-800 transition-colors"
-              title="Pause (Esc)"
+              title="Pausa (Esc)"
             >
               <Pause size={20} className="text-white" />
             </button>
             <button 
               onClick={onFullscreen}
               className="p-2 bg-gray-900/50 border border-white/10 rounded-lg hover:bg-gray-800 transition-colors"
-              title="Toggle Fullscreen"
+              title="Pantalla Completa"
             >
               <Maximize size={20} className="text-white" />
             </button>
           </div>
           <div className="flex flex-col items-end">
             <div className="text-2xl font-bold text-emerald-400">{speedKmh} <span className="text-sm">km/h</span></div>
-            <div className="text-xs uppercase tracking-widest opacity-80">Speed</div>
+            <div className="text-xs uppercase tracking-widest opacity-80">Velocidad</div>
           </div>
         </div>
       </div>
@@ -147,7 +147,7 @@ export const HUD: React.FC<HUDProps> = ({ state, onShoot, onUltimate, onPause, o
       {/* Boss HP Bar */}
       {state.bossHp > 0 && (
         <div className="absolute bottom-32 left-1/2 -translate-x-1/2 w-96 bg-gray-900/80 p-2 rounded-lg border border-red-900/50 backdrop-blur-sm flex flex-col items-center">
-          <span className="text-red-500 font-bold mb-1 uppercase tracking-widest text-sm">Giant Bat</span>
+          <span className="text-red-500 font-bold mb-1 uppercase tracking-widest text-sm">Murciélago Gigante</span>
           <div className="w-full h-4 bg-gray-950 rounded-full overflow-hidden border border-gray-800 relative">
             <div 
               className="h-full bg-gradient-to-r from-red-700 to-red-500 transition-all duration-300 ease-out"
